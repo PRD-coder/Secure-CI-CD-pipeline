@@ -37,7 +37,7 @@ jobs:
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
         with:
           version: v0.69.3
-          image-ref: demo-app
+          image-ref: secure-app
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: '1'
@@ -49,7 +49,7 @@ jobs:
 
       - name: Web scan (OWASP ZAP)
         run: |
-          printf '10020\tFAIL\n10021\tFAIL\n10038\tFAIL\n' > zap.conf
+          printf '10020\tFAIL\t(Anti-clickjacking header)\n10021\tFAIL\t(X-Content-Type-Options)\n10038\tFAIL\t(Content Security Policy)\n' > zap.conf
           docker run --rm --network host -v "$PWD:/zap/wrk:ro" ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://localhost:5000 -c zap.conf -I
 
@@ -61,4 +61,4 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker tag secure-app "$IMAGE"
-          docker push "$IMAGE"
+          docker push "$IMAGE
