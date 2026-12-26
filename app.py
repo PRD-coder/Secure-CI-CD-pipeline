@@ -1,5 +1,6 @@
 import sqlite3
-from flask import request
+
+from flask import Flask, request
 
 
 app = Flask(__name__)
