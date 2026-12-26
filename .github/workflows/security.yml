@@ -49,7 +49,7 @@ jobs:
 
       - name: Web scan (OWASP ZAP)
         run: |
-          printf '10020\tFAIL\n10021\tFAIL\n10038\tFAIL\n' > zap.conf
+          printf '10020\tFAIL\t(Anti-clickjacking header)\n10021\tFAIL\t(X-Content-Type-Options)\n10038\tFAIL\t(Content Security Policy)\n' > zap.conf
           docker run --rm --network host -v "$PWD:/zap/wrk:ro" ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://localhost:5000 -c zap.conf -I
 
