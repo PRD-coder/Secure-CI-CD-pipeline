@@ -1,6 +1,4 @@
-import sqlite3
-
-from flask import Flask, request
+from flask import Flask
 
 
 app = Flask(__name__)
@@ -19,9 +17,3 @@ def security_headers(response):
 @app.get("/")
 def home():
     return "<h1>DevSecOps demo</h1>"
-
-@app.get("/user")
-def user():
-    name = request.args.get("name")
-    db = sqlite3.connect("demo.db")
-    return str(db.execute("SELECT * FROM users WHERE name = ?", (name,)).fetchall())
