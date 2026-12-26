@@ -23,4 +23,4 @@ def home():
 def user():
     name = request.args.get("name")
     db = sqlite3.connect("demo.db")
-    return str(db.execute(f"SELECT * FROM users WHERE name = '{name}'").fetchall())
+    return str(db.execute("SELECT * FROM users WHERE name = ?", (name,)).fetchall())
